@@ -13,38 +13,44 @@ export const hairline = StyleSheet.hairlineWidth;
 // Hex mirror of the RGB channels in global.css — change a token in both places.
 export const palette = {
   light: {
-    background: "#f2f2f7",
-    foreground: "#000000",
+    background: "#f5f6f5",
+    foreground: "#111613",
     card: "#ffffff",
-    cardForeground: "#000000",
-    primary: "#0040dd",
+    cardForeground: "#111613",
+    primary: "#1e5c44",
     primaryForeground: "#ffffff",
-    secondary: "#e5e5ea",
-    secondaryForeground: "#000000",
-    muted: "#e5e5ea",
-    mutedForeground: "#5c5c61",
-    destructive: "#d70015",
+    secondary: "#e5e8e5",
+    secondaryForeground: "#111613",
+    muted: "#e5e8e5",
+    mutedForeground: "#565e59",
+    destructive: "#be261c",
     destructiveForeground: "#ffffff",
-    border: "#e7e7e8",
-    input: "#e5e5ea",
+    border: "#dde0dd",
+    input: "#e5e8e5",
   },
   dark: {
-    background: "#000000",
-    foreground: "#ffffff",
-    card: "#1c1c1e",
-    cardForeground: "#ffffff",
-    primary: "#409cff",
-    primaryForeground: "#000000",
-    secondary: "#2c2c2e",
-    secondaryForeground: "#ffffff",
-    muted: "#2c2c2e",
-    mutedForeground: "#98989d",
-    destructive: "#ff453a",
-    destructiveForeground: "#000000",
-    border: "#38383a",
-    input: "#2c2c2e",
+    background: "#0b0f0d",
+    foreground: "#ecf0ec",
+    card: "#161c19",
+    cardForeground: "#ecf0ec",
+    primary: "#68be94",
+    primaryForeground: "#06140d",
+    secondary: "#212925",
+    secondaryForeground: "#ecf0ec",
+    muted: "#212925",
+    mutedForeground: "#9aa49d",
+    destructive: "#ff685c",
+    destructiveForeground: "#1a0503",
+    border: "#28312c",
+    input: "#212925",
   },
 } as const;
+
+// The status board keeps its baize green and amber lamp in both appearances.
+export const board = { ground: "#153a2c", ink: "#f2f5ef", quiet: "#a9bdb0", lamp: "#f2b64c", fill: "#24503e" } as const;
+
+// The app's lettering: stencilled, condensed figures and status words.
+export const display = { bold: "BarlowCondensed_700Bold", semibold: "BarlowCondensed_600SemiBold" } as const;
 
 export type ColorScheme = keyof typeof palette;
 export type ThemeColors = (typeof palette)[ColorScheme];
