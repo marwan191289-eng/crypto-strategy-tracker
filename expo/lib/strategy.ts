@@ -7,13 +7,13 @@ export type ExitReason = "TARGET" | "STOP" | "TIME";
 
 export const RULES = {
   rsiLength: 2,
-  rsiLow: 15,
-  rsiHigh: 85,
-  trendLength: 200,
+  rsiLow: 5,
+  rsiHigh: 95,
+  trendLength: 100,
   atrLength: 14,
-  targetAtr: 0.5,
-  stopAtr: 4,
-  maxBars: 48,
+  targetAtr: 0.35,
+  stopAtr: 10,
+  maxBars: 36,
   /** Fee per side, in percent of the position. */
   feePct: 0.05,
   /** Slippage per market fill, in basis points. */
@@ -22,8 +22,8 @@ export const RULES = {
 
 /** The win rate the rule is held to, in percent. */
 export const WIN_RATE_TARGET = 80;
-/** Trades entered from this moment on belong to the later check period. */
-export const LATER_PERIOD_START = Date.UTC(2026, 9, 1) / 1000;
+/** Trades entered from this moment on belong to the later check period, which the rule was not chosen on. */
+export const LATER_PERIOD_START = Date.UTC(2026, 0, 1) / 1000;
 
 export interface Trade {
   entryTime: number;
@@ -231,4 +231,16 @@ export function byPeriod(trades: Trade[]): { first: Trade[]; later: Trade[] } {
     first: trades.filter((t) => t.entryTime < LATER_PERIOD_START),
     later: trades.filter((t) => t.entryTime >= LATER_PERIOD_START),
   };
+}
+
+/** Groups trades by the UTC year they were entered in, oldest year first. */
+export function byYear(trades: Trade[]): { year: number; trades: Trade[] }[] {
+  const years = new Map<number, Trade[]>();
+  for (const t of trades) {
+    const year = new Date(t.entryTime * 1000).getUTCFullYear();
+    const list = years.get(year);
+    if (list) list.push(t);
+    else years.set(year, [t]);
+  }
+  return [...years.entries()].sort((a, b) => a[0] - b[0]).map(([year, list]) => ({ year, trades: list }));
 }

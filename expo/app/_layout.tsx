@@ -18,6 +18,7 @@ import { LovableSimulatorGuard } from "../components/lovable-simulator-guard";
 import { platformStackOptions } from "../components/native/stackOptions";
 import { OSBridge } from "../components/os/OSBridge";
 import { ExpandHost } from "../components/ui/ExpandCard";
+import { I18nProvider } from "../lib/i18n";
 import { ReduceMotionSync, useEntranceReady } from "../lib/motion";
 import { navigationThemes, palette, useAppColorScheme } from "../lib/theme";
 import { ToastHost } from "../components/ui/Toast";
@@ -91,6 +92,7 @@ export default function RootLayout() {
         <LovablePreviewErrorReporter>
           <LovablePreviewSafeArea>
             <LovableSimulatorGuard>
+              <I18nProvider>
               <ThemeProvider value={navigationThemes[scheme]}>
                 <LovablePreviewTextSelection />
                 <ReduceMotionSync />
@@ -105,11 +107,12 @@ export default function RootLayout() {
                   >
                     <Stack.Screen name="index" />
                     <Stack.Screen name="coin/[coin]" options={pushed} />
-                    <Stack.Screen name="rules" options={{ ...pushed, title: "The rule" }} />
+                    <Stack.Screen name="rules" options={pushed} />
                   </Stack>
                 </ExpandHost>
                 <ToastHost />
               </ThemeProvider>
+              </I18nProvider>
             </LovableSimulatorGuard>
           </LovablePreviewSafeArea>
         </LovablePreviewErrorReporter>

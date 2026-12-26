@@ -1,4 +1,5 @@
-const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+// A left-to-right mark keeps a sign and its number together inside right-to-left text.
+const LRM = "\u200E";
 
 /** A price as people read it: 61,240 or 1,668.50. */
 export function price(value: number): string {
@@ -11,13 +12,18 @@ export function price(value: number): string {
 /** A signed percent with a true minus sign: +0.78% or −4.34%. */
 export function signedPct(value: number, digits = 2): string {
   const sign = value > 0 ? "+" : value < 0 ? "−" : "";
-  return `${sign}${Math.abs(value).toFixed(digits)}%`;
+  return `${LRM}${sign}${Math.abs(value).toFixed(digits)}%${LRM}`;
 }
 
-/** A UTC day from seconds: 29 Nov. */
-export function day(seconds: number): string {
+/** An unsigned percent: 4.34%. */
+export function pct(value: number, digits = 2): string {
+  return `${LRM}${Math.abs(value).toFixed(digits)}%${LRM}`;
+}
+
+/** A UTC day from seconds, with the language's month names: 29 Nov 2026. */
+export function day(seconds: number, months: readonly string[]): string {
   const d = new Date(seconds * 1000);
-  return `${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]}`;
+  return `${d.getUTCDate()} ${months[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
 }
 
 /** A local clock time from a date: 14:05. */
